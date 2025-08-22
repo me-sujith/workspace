@@ -1,0 +1,370 @@
+{
+  "info": {
+    "name": "Book Review API Collection",
+    "description": "Complete Postman collection for Book Review REST API covering all 14 tasks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sessionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwtToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "📚 General User APIs",
+      "description": "APIs accessible to all users (Tasks 1-5)",
+      "item": [
+        {
+          "name": "Task 1: Get All Books",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books"]
+            },
+            "description": "Get the book list available in the shop - 2 Points"
+          }
+        },
+        {
+          "name": "Task 2: Get Book by ISBN",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/isbn/978-0-7475-3269-9",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "isbn", "978-0-7475-3269-9"]
+            },
+            "description": "Get the books based on ISBN - 2 Points"
+          }
+        },
+        {
+          "name": "Task 3: Get Books by Author",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/author/J.K. Rowling",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "author", "J.K. Rowling"]
+            },
+            "description": "Get all books by Author - 2 Points"
+          }
+        },
+        {
+          "name": "Task 4: Get Books by Title",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/title/Harry Potter",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "title", "Harry Potter"]
+            },
+            "description": "Get all books based on Title - 2 Points"
+          }
+        },
+        {
+          "name": "Task 5: Get Book Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/978-0-7475-3269-9/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "978-0-7475-3269-9", "reviews"]
+            },
+            "description": "Get book Review - 2 Points"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔐 Authentication APIs",
+      "description": "User registration and login (Tasks 6-7)",
+      "item": [
+        {
+          "name": "Task 6: Register New User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Register New user – 3 Points"
+          }
+        },
+        {
+          "name": "Task 7: Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login as a Registered user - 3 Points"
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "Logout user and clear session"
+          }
+        }
+      ]
+    },
+    {
+      "name": "✍️ Registered User APIs",
+      "description": "APIs for authenticated users only (Tasks 8-9)",
+      "item": [
+        {
+          "name": "Task 8: Add Book Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isbn\": \"978-0-7475-3269-9\",\n  \"rating\": 5,\n  \"comment\": \"Excellent book! Highly recommended.\",\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews"]
+            },
+            "description": "Add/Modify a book review - 2 Points"
+          }
+        },
+        {
+          "name": "Task 8: Update Book Review",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Great book, but could be better.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews/{{reviewId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews", "{{reviewId}}"]
+            },
+            "description": "Update existing book review - 2 Points"
+          }
+        },
+        {
+          "name": "Task 9: Delete Book Review",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwtToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews/{{reviewId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews", "{{reviewId}}"]
+            },
+            "description": "Delete book review added by that particular user - 2 Points"
+          }
+        }
+      ]
+    },
+    {
+      "name": "⚡ Async/Promise Methods",
+      "description": "Node.js methods using Async/Await and Promises with Axios (Tasks 10-13)",
+      "item": [
+        {
+          "name": "Task 10: Get All Books (Async Callback)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/async",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "async"]
+            },
+            "description": "Get all books using async callback function - 2 Points"
+          }
+        },
+        {
+          "name": "Task 11: Search by ISBN (Promises)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/promise/isbn/978-0-7475-3269-9",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "promise", "isbn", "978-0-7475-3269-9"]
+            },
+            "description": "Search by ISBN using Promises - 2 Points"
+          }
+        },
+        {
+          "name": "Task 12: Search by Author (Promises)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/promise/author/J.K. Rowling",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "promise", "author", "J.K. Rowling"]
+            },
+            "description": "Search by Author using Promises - 2 Points"
+          }
+        },
+        {
+          "name": "Task 13: Search by Title (Promises)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/promise/title/Harry Potter",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "promise", "title", "Harry Potter"]
+            },
+            "description": "Search by Title using Promises - 2 Points"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔍 Utility APIs",
+      "description": "Additional utility endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check API server health status"
+          }
+        },
+        {
+          "name": "External Books Search (Axios)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books/external/search?q=harry+potter",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "books", "external", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "harry+potter"
+                }
+              ]
+            },
+            "description": "Search external books using Axios (Google Books API)"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "// Auto-save JWT token after login",
+          "if (pm.response.code === 200) {",
+          "    const responseJson = pm.response.json();",
+          "    if (responseJson.token) {",
+          "        pm.collectionVariables.set('jwtToken', responseJson.token);",
+          "    }",
+          "    if (responseJson.userId) {",
+          "        pm.collectionVariables.set('userId', responseJson.userId);",
+          "    }",
+          "}",
+          "",
+          "// Auto-save review ID after creating review",
+          "if (pm.response.code === 201) {",
+          "    const responseJson = pm.response.json();",
+          "    if (responseJson.review && responseJson.review.id) {",
+          "        pm.collectionVariables.set('reviewId', responseJson.review.id);",
+          "    }",
+          "}"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ]
+}
